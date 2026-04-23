@@ -100,10 +100,12 @@ input {
 
 <div class="box">
     <h2>Apply for PF Service</h2>
-    <input type="text" placeholder="Your Name"><br>
-    <input type="text" placeholder="UAN Number"><br>
-    <input type="text" placeholder="Mobile Number"><br>
-    <button class="call">Submit</button>
+
+    <input type="text" id="name" placeholder="Your Name"><br>
+    <input type="text" id="uan" placeholder="UAN Number"><br>
+    <input type="text" id="mobile" placeholder="Mobile Number"><br>
+
+    <button class="call" onclick="sendToWhatsApp()">Submit</button>
 </div>
 
 </div>
@@ -115,6 +117,26 @@ function callNow() {
 
 function whatsapp() {
     window.location.href = "https://wa.me/918506864015";
+}
+
+function sendToWhatsApp() {
+    var name = document.getElementById("name").value;
+    var uan = document.getElementById("uan").value;
+    var mobile = document.getElementById("mobile").value;
+
+    if(name=="" || mobile==""){
+        alert("Please fill Name and Mobile Number");
+        return;
+    }
+
+    var message = "New PF Request:%0A"
+                + "Name: " + name + "%0A"
+                + "UAN: " + uan + "%0A"
+                + "Mobile: " + mobile;
+
+    var url = "https://wa.me/918506864015?text=" + message;
+
+    window.open(url, "_blank");
 }
 </script>
 
